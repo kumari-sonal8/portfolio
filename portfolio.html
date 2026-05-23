@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kumari Sonal – Portfolio</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['Syne', 'sans-serif'],
+        body: ['DM Sans', 'sans-serif'],
+      },
+      colors: {
+        navy: { 950: '#030712', 900: '#060f1e', 800: '#0a1628', 700: '#0f2040' },
+        azure: { 400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7' },
+        violet: { 400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed' },
+        rose: { 400: '#fb7185', 500: '#f43f5e' },
+      },
+      animation: {
+        'fade-up': 'fadeUp 0.7s ease forwards',
+        'fade-in': 'fadeIn 0.6s ease forwards',
+        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+        'float': 'float 6s ease-in-out infinite',
+        'spin-slow': 'spin 20s linear infinite',
+        'shimmer': 'shimmer 2s linear infinite',
+        'typing': 'typing 3.5s steps(30,end) forwards, blink 0.75s step-end infinite',
+      },
+      keyframes: {
+        fadeUp: { '0%': { opacity: 0, transform: 'translateY(30px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+        fadeIn: { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
+        pulseGlow: { '0%,100%': { boxShadow: '0 0 20px rgba(139,92,246,0.3)' }, '50%': { boxShadow: '0 0 60px rgba(139,92,246,0.7)' } },
+        float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-20px)' } },
+        shimmer: { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } },
+        typing: { from: { width: 0 }, to: { width: '100%' } },
+        blink: { '0%,100%': { borderColor: 'transparent' }, '50%': { borderColor: '#8b5cf6' } },
+      },
+      backdropBlur: { xs: '2px' },
+    }
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { font-family: 'DM Sans', sans-serif; }
+  body { margin: 0; background: #030712; }
+
+  .glass {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .glass-light {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #38bdf8, #8b5cf6, #fb7185);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #38bdf8, #8b5cf6, #fb7185);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .mesh-bg {
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(139,92,246,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(56,189,248,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 60% at 50% 100%, rgba(251,113,133,0.08) 0%, transparent 60%),
+      #030712;
+  }
+  .mesh-bg-light {
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(139,92,246,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(56,189,248,0.06) 0%, transparent 50%),
+      #f8fafc;
+  }
+
+  .card-hover {
+    transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 32px 64px rgba(0,0,0,0.4), 0 0 0 1px rgba(139,92,246,0.2);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #8b5cf6, #0ea5e9);
+    transition: all 0.3s ease;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #7c3aed, #0284c7);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(139,92,246,0.4);
+  }
+  .btn-outline {
+    border: 1px solid rgba(139,92,246,0.5);
+    transition: all 0.3s ease;
+  }
+  .btn-outline:hover {
+    border-color: #8b5cf6;
+    background: rgba(139,92,246,0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(139,92,246,0.2);
+  }
+
+  .nav-link {
+    position: relative;
+    transition: color 0.2s;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #8b5cf6, #38bdf8);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+    border-radius: 2px;
+  }
+  .nav-link:hover::after { transform: scaleX(1); }
+
+  .skill-pill {
+    transition: all 0.25s ease;
+  }
+  .skill-pill:hover {
+    transform: scale(1.07);
+    box-shadow: 0 8px 24px rgba(139,92,246,0.3);
+  }
+
+  @keyframes orbit {
+    from { transform: rotate(0deg) translateX(90px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(90px) rotate(-360deg); }
+  }
+  .orbit-1 { animation: orbit 8s linear infinite; }
+  .orbit-2 { animation: orbit 12s linear infinite reverse; }
+  .orbit-3 { animation: orbit 16s linear infinite; }
+
+  .typing-cursor::after {
+    content: '|';
+    color: #8b5cf6;
+    animation: blink-cursor 0.75s step-end infinite;
+  }
+  @keyframes blink-cursor {
+    0%,100% { opacity: 1; } 50% { opacity: 0; }
+  }
+
+  .section-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .section-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: linear-gradient(90deg, #8b5cf6, #38bdf8);
+    border-radius: 2px;
+    transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .timeline-dot {
+    width: 14px; height: 14px;
+    background: linear-gradient(135deg, #8b5cf6, #38bdf8);
+    border-radius: 50%;
+    border: 3px solid #030712;
+    box-shadow: 0 0 16px rgba(139,92,246,0.5);
+    flex-shrink: 0;
+  }
+
+  .noise-overlay {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  .grid-pattern {
+    background-image:
+      linear-gradient(rgba(139,92,246,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139,92,246,0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .light .glass {
+    background: rgba(255,255,255,0.7);
+    border-color: rgba(0,0,0,0.08);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #060f1e; }
+  ::-webkit-scrollbar-thumb { background: #8b5cf6; border-radius: 3px; }
+
+  /* Mobile nav */
+  .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease; }
+  .mobile-menu.open { transform: translateX(0); }
+
+  @media (max-width: 768px) {
+    .hero-name { font-size: 2.8rem; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback } = React;
+
+// ── Icons (inline SVG) ──────────────────────────────────────────
+const Icon = ({ name, size = 20, className = '' }) => {
+  const icons = {
+    github: <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>,
+    linkedin: <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>,
+    leetcode: <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>,
+    mail: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>,
+    moon: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>,
+    sun: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>,
+    download: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>,
+    external: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>,
+    chevron: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"/></svg>,
+    menu: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>,
+    close: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>,
+    star: <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
+    code: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>,
+    award: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>,
+    zap: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>,
+    send: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>,
+    check: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>,
+  };
+  return <span className={className} style={{display:'inline-flex',alignItems:'center'}}>{icons[name]}</span>;
+};
+
+// ── Typing Animation ────────────────────────────────────────────
+const TypingText = ({ texts }) => {
+  const [displayed, setDisplayed] = useState('');
+  const [textIdx, setTextIdx] = useState(0);
+  const [charIdx, setCharIdx] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+  useEffect(() => {
+    const current = texts[textIdx];
+    let delay = deleting ? 40 : 80;
+    if (!deleting && charIdx === current.length) delay = 2000;
+    if (deleting && charIdx === 0) delay = 400;
+    const t = setTimeout(() => {
+      if (!deleting && charIdx < current.length) {
+        setDisplayed(current.slice(0, charIdx + 1));
+        setCharIdx(c => c + 1);
+      } else if (!deleting && charIdx === current.length) {
+        setDeleting(true);
+      } else if (deleting && charIdx > 0) {
+        setDisplayed(current.slice(0, charIdx - 1));
+        setCharIdx(c => c - 1);
+      } else {
+        setDeleting(false);
+        setTextIdx(i => (i + 1) % texts.length);
+      }
+    }, delay);
+    return () => clearTimeout(t);
+  }, [charIdx, deleting, textIdx, texts]);
+  return (
+    <span className="typing-cursor text-transparent bg-clip-text" style={{background:'linear-gradient(135deg,#38bdf8,#8b5cf6)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>
+      {displayed}
+    </span>
+  );
+};
+
+// ── Intersection Observer Hook ──────────────────────────────────
+const useReveal = () => {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { el.classList.add('visible'); obs.unobserve(el); }
+    }, { threshold: 0.1 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return ref;
+};
+
+// ── Data ────────────────────────────────────────────────────────
+const skills = [
+  {
+    category: 'Languages', icon: 'code', color: 'from-violet-500 to-azure-400',
+    items: ['C', 'C++', 'Java', 'Python', 'JavaScript', 'Dart'],
+  },
+  {
+    category: 'Frontend', icon: 'star', color: 'from-azure-400 to-violet-400',
+    items: ['HTML', 'CSS', 'Flutter'],
+  },
+  {
+    category: 'Backend', icon: 'zap', color: 'from-rose-400 to-violet-500',
+    items: ['Node.js', 'Express.js', 'REST APIs', 'PHP', 'JSP'],
+  },
+  {
+    category: 'Databases', icon: 'check', color: 'from-azure-400 to-rose-400',
+    items: ['SQLite', 'PostgreSQL', 'MongoDB', 'MySQL'],
+  },
+  {
+    category: 'Core CS', icon: 'award', color: 'from-violet-400 to-rose-400',
+    items: ['DSA', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks'],
+  },
+  {
+    category: 'Tools', icon: 'github', color: 'from-rose-400 to-azure-400',
+    items: ['Git', 'GitHub', 'VS Code'],
+  },
+];
+
+const projects = [
+  {
+    title: 'NitiSaar',
+    sub: 'Smart Government Scheme Recommendation System',
+    tech: ['Flutter', 'SQLite', 'Node.js', 'PostgreSQL', 'Firebase'],
+    desc: 'Offline-first platform offering personalized government scheme recommendations based on eligibility. Features family-based recommendations, multilingual chatbot (5 languages), Firebase push notifications, and scalable backend APIs with SQLite synchronization.',
+    color: 'from-violet-500/20 to-azure-400/20',
+    accent: '#8b5cf6',
+    github: 'https://github.com/kumari-sonal8',
+    badge: 'Featured',
+  },
+  {
+    title: 'Weather Data Logger & Analyzer',
+    sub: 'C++ OOP System',
+    tech: ['C++', 'OOP'],
+    desc: 'Robust weather logging and analytics system built with advanced OOP principles — inheritance, polymorphism, function overloading, and overriding — for modular, maintainable architecture.',
+    color: 'from-azure-400/20 to-rose-400/20',
+    accent: '#38bdf8',
+    github: 'https://github.com/kumari-sonal8',
+    badge: null,
+  },
+  {
+    title: 'Note App',
+    sub: 'Offline-First Flutter App',
+    tech: ['Flutter', 'SQLite'],
+    desc: 'Feature-complete offline note-taking app with full CRUD operations, responsive Material UI design, and seamless local data persistence via SQLite.',
+    color: 'from-rose-400/20 to-violet-500/20',
+    accent: '#fb7185',
+    github: 'https://github.com/kumari-sonal8',
+    badge: null,
+  },
+];
+
+const certs = [
+  { title: 'Web Development Training', org: 'Internshala & N-5DC', icon: '🌐' },
+  { title: 'Azure Cloud AI Workshop', org: 'Vimal Daga', icon: '☁️' },
+  { title: 'AlgoUniversity Fellowship', org: 'AlgoUniversity', icon: '🏆' },
+  { title: 'Ideathon, C2C DevConvo', org: 'Competitive Event', icon: '💡' },
+];
+
+const navLinks = ['About', 'Skills', 'Projects', 'Certifications', 'Contact'];
+
+// ── Navbar ──────────────────────────────────────────────────────
+const Navbar = ({ dark, toggleDark }) => {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    const fn = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', fn);
+    return () => window.removeEventListener('scroll', fn);
+  }, []);
+  const scrollTo = (id) => {
+    document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: 'smooth' });
+    setMenuOpen(false);
+  };
+  return (
+    <>
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'glass shadow-lg shadow-black/30' : ''}`}
+      style={{background: scrolled ? (dark ? 'rgba(3,7,18,0.85)' : 'rgba(255,255,255,0.85)') : 'transparent', backdropFilter: scrolled ? 'blur(20px)' : 'none'}}>
+      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="font-display font-bold text-xl" style={{background:'linear-gradient(135deg,#8b5cf6,#38bdf8)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>
+          KS
+        </div>
+        {/* Desktop */}
+        <div className="hidden md:flex items-center gap-8">
+          {navLinks.map(l => (
+            <button key={l} onClick={() => scrollTo(l)} className={`nav-link font-body text-sm font-medium transition-colors ${dark ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}>{l}</button>
+          ))}
+        </div>
+        <div className="flex items-center gap-3">
+          <button onClick={toggleDark} className={`p-2 rounded-xl transition-all duration-300 ${dark ? 'text-gray-300 hover:text-yellow-300 hover:bg-white/5' : 'text-gray-600 hover:text-violet-600 hover:bg-gray-100'}`}>
+            <Icon name={dark ? 'sun' : 'moon'} size={18} />
+          </button>
+          <button className="hidden md:block btn-primary text-white text-sm font-medium px-5 py-2 rounded-xl" onClick={() => scrollTo('Contact')}>
+            Hire Me
+          </button>
+          <button className="md:hidden p-2" onClick={() => setMenuOpen(o => !o)} style={{color: dark ? '#e2e8f0' : '#374151'}}>
+            <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
+          </button>
+        </div>
+      </div>
+    </nav>
+    {/* Mobile Menu */}
+    <div className={`mobile-menu ${menuOpen ? 'open' : ''} fixed top-0 right-0 bottom-0 z-40 w-72 shadow-2xl`}
+      style={{background: dark ? '#060f1e' : '#ffffff', borderLeft: '1px solid rgba(139,92,246,0.2)'}}>
+      <div className="pt-24 px-8 flex flex-col gap-6">
+        {navLinks.map(l => (
+          <button key={l} onClick={() => scrollTo(l)} className={`text-left font-display text-xl font-semibold transition-colors ${dark ? 'text-gray-200 hover:text-violet-400' : 'text-gray-700 hover:text-violet-600'}`}>{l}</button>
+        ))}
+        <div className="pt-4 border-t" style={{borderColor:'rgba(139,92,246,0.2)'}}>
+          <div className="flex gap-4">
+            {[['github','https://github.com/kumari-sonal8'],['linkedin','https://linkedin.com/in/kumari-sonal-1317a2287'],['leetcode','https://leetcode.com/u/AAASonal']].map(([k,url]) => (
+              <a key={k} href={url} target="_blank" rel="noreferrer" className="text-violet-400 hover:text-violet-300 transition-colors"><Icon name={k} size={20}/></a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+    {menuOpen && <div className="fixed inset-0 z-30 bg-black/40" onClick={() => setMenuOpen(false)}/>}
+    </>
+  );
+};
+
+// ── Hero ────────────────────────────────────────────────────────
+const Hero = ({ dark }) => {
+  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  return (
+    <section id="hero" className={`relative min-h-screen flex items-center overflow-hidden ${dark ? 'mesh-bg grid-pattern' : 'mesh-bg-light'}`}>
+      <div className="noise-overlay" />
+      {/* Floating orbs */}
+      <div className="absolute top-1/4 right-1/4 w-80 h-80 rounded-full pointer-events-none" style={{background:'radial-gradient(circle,rgba(139,92,246,0.15) 0%,transparent 70%)',animation:'float 8s ease-in-out infinite'}} />
+      <div className="absolute bottom-1/3 left-1/6 w-60 h-60 rounded-full pointer-events-none" style={{background:'radial-gradient(circle,rgba(56,189,248,0.12) 0%,transparent 70%)',animation:'float 10s ease-in-out infinite reverse'}} />
+
+      <div className="max-w-6xl mx-auto px-6 pt-24 pb-16 grid md:grid-cols-2 gap-12 items-center w-full">
+        {/* Text */}
+        <div style={{animation:'fadeUp 0.8s ease forwards'}}>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 text-xs font-semibold tracking-widest uppercase"
+            style={{background:'rgba(139,92,246,0.12)',border:'1px solid rgba(139,92,246,0.3)',color:'#a78bfa'}}>
+            <span style={{width:8,height:8,borderRadius:'50%',background:'#22c55e',display:'inline-block',boxShadow:'0 0 8px #22c55e'}}/>
+            Open to Opportunities
+          </div>
+          <h1 className="font-display font-extrabold leading-none mb-4" style={{fontSize:'clamp(2.8rem,6vw,4.5rem)',lineHeight:1.05}}>
+            <span className={dark ? 'text-white' : 'text-gray-900'}>Kumari</span>
+            <br/>
+            <span className="gradient-text">Sonal</span>
+          </h1>
+          <div className="text-lg md:text-xl font-body mb-6 h-8" style={{color: dark ? '#94a3b8' : '#64748b'}}>
+            <TypingText texts={['Flutter Developer', 'Backend Developer', 'Web Developer', 'B.Tech IT Student', 'DSA Enthusiast']} />
+          </div>
+          <p className="font-body text-base leading-relaxed mb-8 max-w-lg" style={{color: dark ? '#64748b' : '#6b7280'}}>
+            I build real-world applications using Flutter, Web Technologies, and Backend Systems with a focus on scalable and user-friendly solutions.
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <button onClick={() => scrollTo('projects')} className="btn-primary text-white font-semibold px-7 py-3 rounded-2xl text-sm">
+              View Projects
+            </button>
+            <a href="resume.pdf" download className={`btn-outline font-semibold px-7 py-3 rounded-2xl text-sm flex items-center gap-2 ${dark ? 'text-white' : 'text-gray-800'}`}>
+              <Icon name="download" size={16} /> Resume
+            </a>
+            <button onClick={() => scrollTo('contact')} className={`font-semibold px-7 py-3 rounded-2xl text-sm transition-all ${dark ? 'text-gray-300 hover:text-white hover:bg-white/5' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'}`}>
+              Contact Me
+            </button>
+          </div>
+          {/* Stats */}
+          <div className="mt-12 flex gap-8">
+            {[['9.45', 'CGPA'], ['3+', 'Projects'], ['GATE', 'Qualified']].map(([n, l]) => (
+              <div key={l}>
+                <div className="font-display font-bold text-2xl gradient-text">{n}</div>
+                <div className="text-xs font-medium mt-1" style={{color: dark ? '#64748b' : '#9ca3af'}}>{l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Visual */}
+        <div className="hidden md:flex items-center justify-center" style={{animation:'fadeIn 1s ease 0.3s both'}}>
+          <div className="relative w-80 h-80">
+            {/* Rings */}
+            <div className="absolute inset-0 rounded-full" style={{border:'1px solid rgba(139,92,246,0.2)',animation:'spin 20s linear infinite'}} />
+            <div className="absolute rounded-full" style={{inset:16,border:'1px dashed rgba(56,189,248,0.15)',animation:'spin 30s linear infinite reverse'}} />
+            <div className="absolute rounded-full" style={{inset:32,border:'1px solid rgba(251,113,133,0.1)',animation:'spin 25s linear infinite'}} />
+            {/* Center avatar */}
+            <div className="absolute rounded-full glass gradient-border flex items-center justify-center" style={{inset:56,animation:'pulseGlow 4s ease-in-out infinite'}}>
+              <div className="w-full h-full rounded-full overflow-hidden" style={{background:'linear-gradient(135deg,rgba(139,92,246,0.3),rgba(56,189,248,0.3))'}}>
+                <div className="w-full h-full flex items-center justify-center font-display font-bold text-5xl gradient-text">KS</div>
+              </div>
+            </div>
+            {/* Orbit pills */}
+            {[
+              {label:'Flutter',top:'4%',right:'4%',color:'#38bdf8'},
+              {label:'Node.js',bottom:'8%',right:'2%',color:'#8b5cf6'},
+              {label:'DSA',bottom:'4%',left:'4%',color:'#fb7185'},
+              {label:'C++',top:'8%',left:'2%',color:'#a78bfa'},
+            ].map(({label,top,right,bottom,left,color}) => (
+              <div key={label} className="absolute glass px-3 py-1 rounded-full text-xs font-semibold" style={{top,right,bottom,left,color,border:`1px solid ${color}33`,background:`${color}15`,whiteSpace:'nowrap'}}>
+                {label}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      {/* Scroll indicator */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2" style={{color:'rgba(139,92,246,0.6)'}}>
+        <span className="text-xs font-body tracking-widest uppercase" style={{color: dark ? '#475569' : '#9ca3af'}}>Scroll</span>
+        <div className="w-px h-12" style={{background:'linear-gradient(to bottom,rgba(139,92,246,0.5),transparent)'}} />
+      </div>
+    </section>
+  );
+};
+
+// ── About ───────────────────────────────────────────────────────
+const About = ({ dark }) => {
+  const ref = useReveal();
+  return (
+    <section id="about" className={`py-24 ${dark ? '' : 'bg-gray-50/50'}`}>
+      <div className="max-w-6xl mx-auto px-6">
+        <div ref={ref} className="section-reveal grid md:grid-cols-2 gap-16 items-center">
+          <div>
+            <p className="text-xs font-semibold tracking-widest uppercase mb-4" style={{color:'#8b5cf6'}}>About Me</p>
+            <h2 className={`font-display font-bold text-4xl mb-6 ${dark ? 'text-white' : 'text-gray-900'}`}>Passionate about <span className="gradient-text">building things</span> that matter</h2>
+            <p className="font-body text-base leading-relaxed mb-6" style={{color: dark ? '#94a3b8' : '#6b7280'}}>
+              I'm a B.Tech Information Technology student at <strong style={{color:'#8b5cf6'}}>Banasthali Vidyapith</strong>, maintaining a CGPA of <strong style={{color:'#38bdf8'}}>9.45/10</strong>. My journey in tech is driven by a love for solving real-world problems through clean, scalable code.
+            </p>
+            <p className="font-body text-base leading-relaxed mb-8" style={{color: dark ? '#94a3b8' : '#6b7280'}}>
+              From building offline-first mobile apps in Flutter to designing backend APIs with Node.js and PostgreSQL, I thrive at the intersection of mobile development, web technologies, and AI/ML. I'm also GATE qualified and actively sharpening my DSA skills for competitive programming.
+            </p>
+            {/* Timeline */}
+            <div className="space-y-5">
+              {[
+                {year:'2023–2027', title:'B.Tech IT – Banasthali Vidyapith', sub:'CGPA: 9.45/10'},
+                {year:'2023', title:'Senior Secondary (XII)', sub:'Army Public School – 95%'},
+                {year:'2021', title:'Secondary (X)', sub:'Army Public School – 94.8%'},
+              ].map(({year,title,sub}) => (
+                <div key={year} className="flex gap-4 items-start">
+                  <div className="timeline-dot mt-1.5" />
+                  <div>
+                    <div className="font-body text-xs font-semibold mb-0.5" style={{color:'#8b5cf6'}}>{year}</div>
+                    <div className={`font-display font-semibold text-sm ${dark ? 'text-white' : 'text-gray-800'}`}>{title}</div>
+                    <div className="font-body text-xs" style={{color: dark ? '#64748b' : '#9ca3af'}}>{sub}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Stats cards */}
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              {n:'9.45',l:'CGPA',sub:'Banasthali Vidyapith',g:'from-violet-500 to-azure-400'},
+              {n:'GATE',l:'Qualified',sub:'CS/IT – 31.08 marks',g:'from-azure-400 to-rose-400'},
+              {n:'5+',l:'Tech Stacks',sub:'Languages & Frameworks',g:'from-rose-400 to-violet-500'},
+              {n:'3+',l:'Projects',sub:'Real-world Applications',g:'from-azure-400 to-violet-400'},
+            ].map(({n,l,sub,g}) => (
+              <div key={l} className={`glass card-hover rounded-2xl p-6 ${dark ? '' : 'bg-white shadow-sm border-0'}`}>
+                <div className={`font-display font-extrabold text-3xl mb-1 bg-gradient-to-r ${g} text-transparent bg-clip-text`}>{n}</div>
+                <div className={`font-display font-semibold text-sm mb-1 ${dark ? 'text-white' : 'text-gray-800'}`}>{l}</div>
+                <div className="font-body text-xs" style={{color: dark ? '#64748b' : '#9ca3af'}}>{sub}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ── Skills ──────────────────────────────────────────────────────
+const Skills = ({ dark }) => {
+  const ref = useReveal();
+  return (
+    <section id="skills" className={`py-24 ${dark ? 'bg-navy-900/30' : 'bg-white'}`}>
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{color:'#8b5cf6'}}>Skills</p>
+          <h2 className={`font-display font-bold text-4xl ${dark ? 'text-white' : 'text-gray-900'}`}>Technical <span className="gradient-text">Arsenal</span></h2>
+        </div>
+        <div ref={ref} className="section-reveal grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {skills.map(({category, icon, color, items}) => (
+            <div key={category} className={`glass card-hover rounded-2xl p-6 gradient-border ${dark ? '' : 'bg-white shadow-sm'}`}>
+              <div className="flex items-center gap-3 mb-5">
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br ${color}`} style={{opacity:0.9}}>
+                  <Icon name={icon} size={18} className="text-white" />
+                </div>
+                <h3 className={`font-display font-bold text-base ${dark ? 'text-white' : 'text-gray-800'}`}>{category}</h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {items.map(item => (
+                  <span key={item} className={`skill-pill px-3 py-1.5 rounded-xl text-xs font-semibold cursor-default ${dark ? 'text-gray-300' : 'text-gray-700'}`}
+                    style={{background: dark ? 'rgba(139,92,246,0.1)' : 'rgba(139,92,246,0.06)', border:'1px solid rgba(139,92,246,0.2)'}}>
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        {/* Coding profiles */}
+        <div className="mt-12 flex flex-wrap justify-center gap-4">
+          {[
+            {label:'GitHub', icon:'github', url:'https://github.com/kumari-sonal8', color:'#e2e8f0'},
+            {label:'LinkedIn', icon:'linkedin', url:'https://linkedin.com/in/kumari-sonal-1317a2287', color:'#38bdf8'},
+            {label:'LeetCode', icon:'leetcode', url:'https://leetcode.com/u/AAASonal', color:'#fb923c'},
+          ].map(({label,icon,url,color}) => (
+            <a key={label} href={url} target="_blank" rel="noreferrer"
+              className={`glass flex items-center gap-3 px-6 py-3 rounded-2xl text-sm font-semibold card-hover ${dark ? '' : 'bg-white shadow-sm'}`}
+              style={{color,border:`1px solid ${color}33`}}>
+              <Icon name={icon} size={18} /> {label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ── Projects ────────────────────────────────────────────────────
+const Projects = ({ dark }) => {
+  const ref = useReveal();
+  return (
+    <section id="projects" className={`py-24 ${dark ? '' : 'bg-gray-50/50'}`}>
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{color:'#8b5cf6'}}>Portfolio</p>
+          <h2 className={`font-display font-bold text-4xl ${dark ? 'text-white' : 'text-gray-900'}`}>Featured <span className="gradient-text">Projects</span></h2>
+        </div>
+        <div ref={ref} className="section-reveal grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map(({title,sub,tech,desc,color,accent,github,badge}) => (
+            <div key={title} className={`glass card-hover rounded-2xl overflow-hidden flex flex-col ${dark ? '' : 'bg-white shadow-sm'}`}
+              style={{border:'1px solid rgba(139,92,246,0.12)'}}>
+              {/* Card header */}
+              <div className={`h-2 bg-gradient-to-r ${color.replace('/20','')}`} style={{background:`linear-gradient(90deg,${accent},rgba(139,92,246,0.6))`}} />
+              <div className="p-6 flex flex-col flex-1">
+                <div className="flex items-start justify-between mb-3">
+                  <div>
+                    {badge && (
+                      <span className="inline-block px-2 py-0.5 rounded-md text-xs font-bold mb-2" style={{background:`${accent}20`,color:accent,border:`1px solid ${accent}40`}}>{badge}</span>
+                    )}
+                    <h3 className={`font-display font-bold text-lg leading-tight ${dark ? 'text-white' : 'text-gray-900'}`}>{title}</h3>
+                    <p className="text-xs font-medium mt-0.5" style={{color:accent}}>{sub}</p>
+                  </div>
+                </div>
+                <p className="font-body text-sm leading-relaxed flex-1 mb-5" style={{color: dark ? '#94a3b8' : '#6b7280'}}>{desc}</p>
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {tech.map(t => (
+                    <span key={t} className="px-2.5 py-1 rounded-lg text-xs font-semibold" style={{background:'rgba(139,92,246,0.08)',color:'#a78bfa',border:'1px solid rgba(139,92,246,0.15)'}}>{t}</span>
+                  ))}
+                </div>
+                <div className="flex gap-3">
+                  <a href={github} target="_blank" rel="noreferrer" className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold transition-all ${dark ? 'text-gray-300 hover:text-white' : 'text-gray-700 hover:text-gray-900'}`}
+                    style={{border:'1px solid rgba(139,92,246,0.25)',background:'rgba(139,92,246,0.06)'}}>
+                    <Icon name="github" size={14} /> GitHub
+                  </a>
+                  <button className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold text-white"
+                    style={{background:'linear-gradient(135deg,rgba(139,92,246,0.6),rgba(56,189,248,0.6))'}}>
+                    <Icon name="external" size={14} /> Live Demo
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ── Certifications ──────────────────────────────────────────────
+const Certifications = ({ dark }) => {
+  const ref = useReveal();
+  return (
+    <section id="certifications" className={`py-24 ${dark ? 'bg-navy-900/30' : 'bg-white'}`}>
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{color:'#8b5cf6'}}>Achievements</p>
+          <h2 className={`font-display font-bold text-4xl ${dark ? 'text-white' : 'text-gray-900'}`}>Certifications & <span className="gradient-text">Milestones</span></h2>
+        </div>
+        <div ref={ref} className="section-reveal grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+          {certs.map(({title,org,icon}) => (
+            <div key={title} className={`glass card-hover rounded-2xl p-6 flex items-start gap-4 ${dark ? '' : 'bg-white shadow-sm'}`}
+              style={{border:'1px solid rgba(139,92,246,0.12)'}}>
+              <div className="text-3xl flex-shrink-0">{icon}</div>
+              <div>
+                <h3 className={`font-display font-semibold text-sm mb-1 ${dark ? 'text-white' : 'text-gray-800'}`}>{title}</h3>
+                <p className="font-body text-xs" style={{color:'#8b5cf6'}}>{org}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        {/* Achievements */}
+        <div ref={useReveal()} className="section-reveal mt-10 max-w-3xl mx-auto">
+          <div className={`glass rounded-2xl p-8 ${dark ? '' : 'bg-white shadow-sm'}`} style={{border:'1px solid rgba(56,189,248,0.15)'}}>
+            <h3 className={`font-display font-bold text-lg mb-6 ${dark ? 'text-white' : 'text-gray-800'}`}>🏅 Key Achievements</h3>
+            <div className="space-y-4">
+              {[
+                'GATE Qualified (CS/IT) – Secured 31.08 marks in General category',
+                'Maintained stellar academic performance with CGPA: 9.45/10',
+                'Actively solving DSA problems in C++ for internships and placements',
+              ].map((a,i) => (
+                <div key={i} className="flex items-start gap-3">
+                  <div className="mt-0.5 flex-shrink-0"><Icon name="check" size={16} className="text-violet-400" /></div>
+                  <span className="font-body text-sm" style={{color: dark ? '#94a3b8' : '#6b7280'}}>{a}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ── Contact ─────────────────────────────────────────────────────
+const Contact = ({ dark }) => {
+  const ref = useReveal();
+  const [form, setForm] = useState({name:'',email:'',message:''});
+  const [sent, setSent] = useState(false);
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSent(true);
+    setTimeout(() => setSent(false), 3000);
+    setForm({name:'',email:'',message:''});
+  };
+  const inputClass = `w-full px-4 py-3 rounded-xl text-sm font-body outline-none transition-all duration-200 ${dark ? 'bg-white/5 text-white placeholder-gray-500 border border-white/10 focus:border-violet-500' : 'bg-gray-50 text-gray-800 placeholder-gray-400 border border-gray-200 focus:border-violet-400'}`;
+  return (
+    <section id="contact" className={`py-24 ${dark ? '' : 'bg-gray-50/50'}`}>
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{color:'#8b5cf6'}}>Get In Touch</p>
+          <h2 className={`font-display font-bold text-4xl ${dark ? 'text-white' : 'text-gray-900'}`}>Let's <span className="gradient-text">Connect</span></h2>
+          <p className="font-body text-sm mt-3 max-w-md mx-auto" style={{color: dark ? '#64748b' : '#9ca3af'}}>
+            Open to internships, collaborations, and exciting opportunities!
+          </p>
+        </div>
+        <div ref={ref} className="section-reveal grid md:grid-cols-2 gap-10 max-w-4xl mx-auto">
+          {/* Info */}
+          <div className="space-y-6">
+            {[
+              {icon:'mail',label:'Email',val:'sonalsingh7277@gmail.com',url:'mailto:sonalsingh7277@gmail.com',color:'#8b5cf6'},
+              {icon:'linkedin',label:'LinkedIn',val:'kumari-sonal-1317a2287',url:'https://linkedin.com/in/kumari-sonal-1317a2287',color:'#38bdf8'},
+              {icon:'github',label:'GitHub',val:'kumari-sonal8',url:'https://github.com/kumari-sonal8',color:'#e2e8f0'},
+              {icon:'leetcode',label:'LeetCode',val:'AAASonal',url:'https://leetcode.com/u/AAASonal',color:'#fb923c'},
+            ].map(({icon,label,val,url,color}) => (
+              <a key={label} href={url} target="_blank" rel="noreferrer"
+                className={`glass flex items-center gap-4 p-5 rounded-2xl card-hover group ${dark ? '' : 'bg-white shadow-sm border-gray-100'}`}
+                style={{border:'1px solid rgba(139,92,246,0.12)',textDecoration:'none'}}>
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{background:`${color}15`,color}}>
+                  <Icon name={icon} size={20} />
+                </div>
+                <div>
+                  <div className="font-body text-xs font-medium mb-0.5" style={{color:'#8b5cf6'}}>{label}</div>
+                  <div className={`font-display font-semibold text-sm ${dark ? 'text-gray-200' : 'text-gray-700'}`}>{val}</div>
+                </div>
+                <Icon name="chevron" size={16} className="ml-auto" style={{color:dark?'#334155':'#d1d5db',transition:'transform 0.2s'}} />
+              </a>
+            ))}
+            <a href="#" download className="btn-primary flex items-center justify-center gap-3 p-4 rounded-2xl text-white font-semibold text-sm">
+              <Icon name="download" size={18}/> Download Resume
+            </a>
+          </div>
+
+          {/* Form */}
+          <div className={`glass rounded-2xl p-8 ${dark ? '' : 'bg-white shadow-sm'}`} style={{border:'1px solid rgba(139,92,246,0.15)'}}>
+            <h3 className={`font-display font-bold text-lg mb-6 ${dark ? 'text-white' : 'text-gray-800'}`}>Send a Message</h3>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <input required className={inputClass} placeholder="Your Name" value={form.name} onChange={e => setForm({...form,name:e.target.value})} />
+              <input required type="email" className={inputClass} placeholder="Your Email" value={form.email} onChange={e => setForm({...form,email:e.target.value})} />
+              <textarea required rows={4} className={inputClass} placeholder="Your Message..." value={form.message} onChange={e => setForm({...form,message:e.target.value})} style={{resize:'none'}} />
+              <button type="submit" className="btn-primary w-full flex items-center justify-center gap-2 py-3.5 rounded-xl text-white font-semibold text-sm">
+                {sent ? <><Icon name="check" size={16}/> Sent!</> : <><Icon name="send" size={16}/> Send Message</>}
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ── Footer ──────────────────────────────────────────────────────
+const Footer = ({ dark }) => (
+  <footer className={`border-t py-10 ${dark ? 'border-white/5' : 'border-gray-100'}`}>
+    <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="font-display font-bold text-xl gradient-text">Kumari Sonal</div>
+      <div className="font-body text-xs" style={{color: dark ? '#475569' : '#9ca3af'}}>
+        © 2025 Kumari Sonal. Built with ❤️ & code.
+      </div>
+      <div className="flex gap-5">
+        {[['github','https://github.com/kumari-sonal8'],['linkedin','https://linkedin.com/in/kumari-sonal-1317a2287'],['mail','mailto:sonalsingh7277@gmail.com']].map(([k,url]) => (
+          <a key={k} href={url} target="_blank" rel="noreferrer" className="transition-colors" style={{color: dark ? '#475569' : '#9ca3af'}}
+            onMouseEnter={e => e.currentTarget.style.color='#8b5cf6'} onMouseLeave={e => e.currentTarget.style.color= dark ? '#475569' : '#9ca3af'}>
+            <Icon name={k} size={18}/>
+          </a>
+        ))}
+      </div>
+    </div>
+  </footer>
+);
+
+// ── Loading Screen ──────────────────────────────────────────────
+const Loader = ({ onDone }) => {
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => {
+      setProgress(p => {
+        if (p >= 100) { clearInterval(t); setTimeout(onDone, 300); return 100; }
+        return p + 2;
+      });
+    }, 25);
+    return () => clearInterval(t);
+  }, [onDone]);
+  return (
+    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center mesh-bg">
+      <div className="font-display font-extrabold text-6xl gradient-text mb-4" style={{animation:'pulseGlow 1.5s ease-in-out infinite'}}>KS</div>
+      <div className="font-body text-xs tracking-widest uppercase mb-8" style={{color:'#475569'}}>Loading Portfolio…</div>
+      <div className="w-48 h-1 rounded-full overflow-hidden" style={{background:'rgba(139,92,246,0.15)'}}>
+        <div className="h-full rounded-full transition-all duration-100" style={{width:`${progress}%`,background:'linear-gradient(90deg,#8b5cf6,#38bdf8)'}} />
+      </div>
+      <div className="font-body text-xs mt-3" style={{color:'#334155'}}>{progress}%</div>
+    </div>
+  );
+};
+
+// ── App ─────────────────────────────────────────────────────────
+const App = () => {
+  const [dark, setDark] = useState(true);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    if (dark) document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark');
+  }, [dark]);
+  if (!loaded) return <Loader onDone={() => setLoaded(true)} />;
+  return (
+    <div className={dark ? 'mesh-bg min-h-screen' : 'bg-gray-50 min-h-screen'} style={{transition:'background 0.4s ease'}}>
+      <Navbar dark={dark} toggleDark={() => setDark(d => !d)} />
+      <Hero dark={dark} />
+      <About dark={dark} />
+      <Skills dark={dark} />
+      <Projects dark={dark} />
+      <Certifications dark={dark} />
+      <Contact dark={dark} />
+      <Footer dark={dark} />
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
